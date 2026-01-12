@@ -1,0 +1,23 @@
+.sticky-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-bg-secondary);
+    border-top: 1px solid var(--color-bg-tertiary);
+    padding: 0.75rem 1rem;
+    z-index: 900;
+    box-shadow: 0 -4px 6px -1px rgb(0 0 0 / 0.1);
+    /* Safe area for iPhone home bar */
+    padding-bottom: env(safe-area-inset-bottom, 0.75rem);
+}
+
+.sticky-bar__container {
+    display: flex;
+    gap: 1rem;
+}
+
+.sticky-bar__btn {
+    flex: 1;
+    justify-content: center;
+}

@@ -1,0 +1,40 @@
+:root {
+  /* Brand Colors */
+  --color-bg-primary: #0f1115; /* Dark Charcoal */
+  --color-bg-secondary: #1a1d24; /* Lighter Charcoal for cards/sections */
+  --color-bg-tertiary: #252830; /* Borders / Inputs */
+  
+  --color-text-primary: #f3f4f6; /* Almost White */
+  --color-text-secondary: #9ca3af; /* Light Grey */
+  --color-text-tertiary: #6b7280; /* Darker Grey */
+
+  --color-accent-gold: #fbbf24; /* Gold */
+  --color-accent-gold-hover: #d97706;
+  
+  --color-state-success: #10b981; /* Green */
+  --color-state-error: #ef4444; /* Red */
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Spacing & Layout */
+  --page-max-width: 1200px;
+  --header-height: 80px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-glow: 0 0 20px -5px rgba(251, 191, 36, 0.15);
+}
+
+@media (prefers-color-scheme: light) {
+  /* Optional: Light mode overrides if we decide to support it later, 
+     but "Financial Premium" often implies dark/sleek. 
+     For now, enforcing Dark Mode aesthetics as per description "base oscuro".
+  */
+}

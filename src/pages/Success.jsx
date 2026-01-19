@@ -5,8 +5,27 @@ import { Button } from '../components/ui/Button';
 import { CheckCircle2 } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
 
+import { useAuth } from '../hooks/useAuth';
+import { useEffect } from 'react';
+
 export const Success = () => {
+    const { user } = useAuth();
     useSEO("¡Pago Exitoso!", "Gracias por tu compra. Agenda tu onboarding ahora.");
+
+    useEffect(() => {
+        if (user) {
+            // Trigger Automation (Secretary)
+            fetch('/api/on-payment-success', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    userId: user.id,
+                    planName: 'Plan Demo', // In real app, get from query params
+                    orderId: 'ORD_' + Date.now()
+                })
+            }).catch(console.error);
+        }
+    }, [user]);
 
     return (
         <div className="page-success">

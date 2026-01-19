@@ -1,16 +1,75 @@
-# React + Vite
+# Plataforma Éxito Comercial V1
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Esta es una plataforma completa para la **formación de empresas (LLC)** y **construcción de crédito corporativo**. Incluye portal de clientes, dashboard administrativo, automatización de tareas y sistema de tickets.
 
-Currently, two official plugins are available:
+## 🚀 Tecnologías
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Frontend**: React + Vite + TailwindCSS
+- **Backend/DB**: Supabase (Auth, Database, Realtime)
+- **Pagos**: Square API
+- **Mensajería**: Twilio (WhatsApp)
+- **Despliegue**: Vercel (Recomendado)
 
-## React Compiler
+## 🛠️ Configuración Inicial
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Clonar e Instalar
+```bash
+git clone <tu-repo>
+cd aplicacion-remodel-24-7
+npm install
+```
 
-## Expanding the ESLint configuration
+### 2. Variables de Entorno
+Crea un archivo `.env.local` en la raíz basado en `.env.example`:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```env
+# Supabase (Base de datos y Auth)
+VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
+VITE_SUPABASE_ANON_KEY=tu-anon-key-publica
+SUPABASE_SERVICE_ROLE_KEY=tu-service-role-key-secreta # Solo para scripts de servidor/admin
+
+# Square (Pagos)
+SQUARE_ACCESS_TOKEN=tu-token-de-acceso
+SQUARE_LOCATION_ID=tu-location-id
+SQUARE_ENVIRONMENT=sandbox # o production
+
+# Twilio (WhatsApp)
+TWILIO_ACCOUNT_SID=tu-sid
+TWILIO_AUTH_TOKEN=tu-token
+TWILIO_WHATSAPP_NUMBER=whatsapp:+14155238886
+```
+
+### 3. Base de Datos (Supabase)
+1. Ve a tu proyecto en Supabase > SQL Editor.
+2. Copia todo el contenido del archivo `supabase_schema.sql` (en la raíz).
+3. Ejecútalo para crear todas las tablas, funciones y políticas de seguridad (RLS).
+4. **Importante**: Deshabilita la confirmación de email en Auth > Settings si quieres registros inmediatos para pruebas.
+
+## 🏃‍♂️ Desarrollo Local
+
+```bash
+npm run dev
+```
+La aplicación correrá en `http://localhost:5173`.
+
+## 📂 Estructura del Proyecto
+
+- `/src/pages`: Vistas principales (Home, Dashboard, Legal).
+- `/src/components`: Componentes UI reutilizables.
+- `/src/layout`: Layouts principales (Público, Dashboard, Legal).
+- `/api`: Serverless functions (para Vercel) que manejan pagos y webhooks.
+- `/supabase_schema.sql`: Definición completa de la BD.
+
+## 🤖 Automatizaciones
+
+El sistema cuenta con una "Secretaria Virtual":
+- **Pago Exitoso**: Pasa al usuario a estado `active` y crea una tarea Admin.
+- **Chatbot**: Responde preguntas básicas en el sitio público (`src/data/chatbot-knowledge.js`).
+- **Tickets**: Notifica por WhatsApp (simulado) al crear un ticket.
+
+## 🚢 Despliegue en Vercel
+
+1. Instala Vercel CLI: `npm i -g vercel`
+2. Ejecuta `vercel` en la raíz.
+3. Configura las variables de entorno en el panel de Vercel.
+4. ¡Listo! Las funciones en `/api` se desplegarán como Vercel Functions automáticamente.

@@ -4,8 +4,10 @@ const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || process.env.NEXT_PUBLIC
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 if (!supabaseUrl || !supabaseAnonKey) {
-    // Only warn during development to avoid crashing if envs are missing initially
-    console.warn('Supabase URL or Anon Key is missing! Check your .env file.');
+    console.error('CRITICAL: Supabase URL or Anon Key is missing. The app will not work.');
 }
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+// Prevent crash if keys are missing
+export const supabase = (supabaseUrl && supabaseAnonKey)
+    ? createClient(supabaseUrl, supabaseAnonKey)
+    : { from: () => ({ select: () => ({ data: null, error: 'No connection' }) }) }; // Mock to prevent immediate crash

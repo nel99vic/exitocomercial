@@ -1,0 +1,15 @@
+{
+    "common": {
+        "welcome": "Welcome to Commercial Success",
+        "login": "Login",
+        "register": "Register",
+        "logout": "Logout",
+        "loading": "Loading..."
+    },
+    "nav": {
+        "home": "Home",
+        "services": "Services",
+        "contact": "Contact",
+        "dashboard": "Dashboard"
+    }
+}

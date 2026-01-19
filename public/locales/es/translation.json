@@ -1,0 +1,15 @@
+{
+    "common": {
+        "welcome": "Bienvenido a Éxito Comercial",
+        "login": "Iniciar Sesión",
+        "register": "Registrarse",
+        "logout": "Cerrar Sesión",
+        "loading": "Cargando..."
+    },
+    "nav": {
+        "home": "Inicio",
+        "services": "Servicios",
+        "contact": "Contacto",
+        "dashboard": "Panel"
+    }
+}

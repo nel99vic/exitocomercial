@@ -9,6 +9,8 @@ import { Privacy, Terms, Refund, Disclaimer } from './pages/Legal';
 import { Checkout } from './pages/Checkout';
 import { Success } from './pages/Success';
 import { Cancel } from './pages/Cancel';
+import { Auth } from './pages/Auth';
+import { LegalAgreement } from './pages/LegalAgreement';
 
 function App() {
   return (
@@ -25,6 +27,8 @@ function App() {
         <Route path="checkout" element={<Checkout />} />
         <Route path="success" element={<Success />} />
         <Route path="cancel" element={<Cancel />} />
+        <Route path="auth" element={<Auth />} />
+        <Route path="legal" element={<LegalAgreement />} />
         <Route path="*" element={<div className="container section-padding"><h1>404 - Página no encontrada</h1></div>} />
       </Route>
     </Routes>

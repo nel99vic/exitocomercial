@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useAuth } from '../hooks/useAuth';
 import { Section } from '../components/ui/Section';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
@@ -8,6 +9,8 @@ import { Loader2, ShieldCheck, Lock } from 'lucide-react';
 
 export const Checkout = () => {
     const [searchParams] = useSearchParams();
+    const navigate = useNavigate();
+    const { user, loading: authLoading } = useAuth();
     const planId = searchParams.get('plan');
     const [selectedPlan, setSelectedPlan] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
@@ -19,41 +22,34 @@ export const Checkout = () => {
     }, [planId]);
 
     const handleCheckout = async () => {
+        if (!user) {
+            navigate('/auth', { state: { from: { pathname: '/checkout', search: searchParams.toString() } } });
+            return;
+        }
+
         setIsLoading(true);
         setError(null);
 
         try {
-            // In a real app, you would map internal plan IDs to Stripe Price IDs here or in the backend
-            // For this MVP, we'll send the plan ID and let the backend handle mapping or use env vars
-            // Or we assume the frontend has the Price ID. 
-            // User said: "Variables de entorno: STRIPE_PRICE_ID_BASIC / PRO"
-            // So let's map them here using pseudo-logic that expects them in import.meta.env
-
-            let stripePriceId = '';
-            if (selectedPlan.id === 'starter') stripePriceId = import.meta.env.VITE_STRIPE_PRICE_ID_STARTER;
-            if (selectedPlan.id === 'growth') stripePriceId = import.meta.env.VITE_STRIPE_PRICE_ID_GROWTH;
-            if (selectedPlan.id === 'elite') stripePriceId = import.meta.env.VITE_STRIPE_PRICE_ID_ELITE;
-
-            // Fallback for dev/demo if env vars aren't set yet
-            if (!stripePriceId) {
-                console.warn("Stripe Price ID not found for", selectedPlan.id, ". Using test ID or passing planId.");
-                stripePriceId = 'price_placeholder_' + selectedPlan.id;
-            }
-
-            const response = await fetch('/api/create-checkout-session', {
+            const response = await fetch('/api/create-checkout', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    priceId: stripePriceId,
-                    planName: selectedPlan.name,
+                    userId: user.id,
+                    productId: selectedPlan.id,
                 }),
             });
 
             const data = await response.json();
 
             if (!response.ok) {
+                if (response.status === 403 && data.redirect) {
+                    // Redirect to legal agreement if not signed
+                    navigate(data.redirect);
+                    return;
+                }
                 throw new Error(data.error || 'Error iniciando pago');
             }
 
@@ -64,12 +60,12 @@ export const Checkout = () => {
             }
         } catch (err) {
             console.error(err);
-            setError('Hubo un problema contactando al procesador de pagos. Por favor intenta de nuevo.');
+            setError(err.message || 'Hubo un problema contactando al procesador de pagos.');
             setIsLoading(false);
         }
     };
 
-    if (!selectedPlan) return <div className="page-checkout flex-center" style={{ height: '50vh' }}><Loader2 className="animate-spin text-gold" /></div>;
+    if (authLoading || !selectedPlan) return <div className="page-checkout flex-center" style={{ height: '50vh' }}><Loader2 className="animate-spin text-gold" /></div>;
 
     return (
         <div className="page-checkout">
@@ -106,7 +102,7 @@ export const Checkout = () => {
                             <div className="bg-[#1a1d24] p-6 rounded-lg border border-gray-700/50 text-center">
                                 <ShieldCheck size={48} className="text-gold mx-auto mb-4" />
                                 <p className="mb-6 text-secondary text-sm">
-                                    Serás redirigido a Stripe para completar tu pago de forma 100% segura.
+                                    Serás redirigido a Square para completar tu pago de forma 100% segura.
                                 </p>
 
                                 {error && (
@@ -132,7 +128,7 @@ export const Checkout = () => {
                             </div>
 
                             <div className="mt-6 text-center text-xs text-secondary">
-                                <p>Al continuar, aceptas nuestros <a href="/terms" className="underline hover:text-white">Términos de Servicio</a>.</p>
+                                <p>Al continuar, aceptas nuestros <a href="/terms" className="underline hover:text-white">Términos de Servicio</a> y confirmas que has firmado el acuerdo de servicios.</p>
                             </div>
                         </Card>
                     </div>

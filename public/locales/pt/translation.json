@@ -1,0 +1,15 @@
+{
+    "common": {
+        "welcome": "Bem-vindo ao Sucesso Comercial",
+        "login": "Entrar",
+        "register": "Registrar",
+        "logout": "Sair",
+        "loading": "Carregando..."
+    },
+    "nav": {
+        "home": "Início",
+        "services": "Serviços",
+        "contact": "Contato",
+        "dashboard": "Painel"
+    }
+}

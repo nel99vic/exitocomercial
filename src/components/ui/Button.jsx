@@ -9,6 +9,7 @@ export const Button = ({
     className = '',
     isLoading = false,
     disabled,
+    // eslint-disable-next-line no-unused-vars
     as: Component = 'button',
     ...props
 }) => {

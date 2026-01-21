@@ -1,31 +1,41 @@
+
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { Layout } from './components/layout/Layout';
 import { Home } from './pages/Home';
 import { Services } from './pages/Services';
-import { Contact } from './pages/Contact';
-import { HowItWorks } from './pages/HowItWorks';
-import { Privacy, Terms, Refund, Disclaimer } from './pages/Legal';
-import { Checkout } from './pages/Checkout';
-import { Success } from './pages/Success';
-import { Cancel } from './pages/Cancel';
 import { Auth } from './pages/Auth';
-import { LegalAgreement } from './pages/LegalAgreement';
+
+// Import stub pages
+import {
+  Contact,
+  HowItWorks,
+  Privacy,
+  Terms,
+  Refund,
+  Disclaimer,
+  Checkout,
+  Success,
+  Cancel,
+  LegalAgreement
+} from './pages/StubPages';
+
+import { CustomerDashboard, AdminDashboard } from './pages/DashboardPages';
+
+import {
+  ClientsList,
+  ClientDetail,
+  AdminTicketList,
+  AdminTicketDetail,
+  TicketList,
+  NewTicket,
+  TicketDetail,
+  BookingCalendar,
+  AdminCalendar
+} from './pages/AdminTicketPages';
 
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { DashboardLayout } from './layout/DashboardLayout';
-import { CustomerDashboard } from './pages/dashboard/CustomerDashboard';
-import { AdminDashboard } from './pages/dashboard/AdminDashboard';
-import { ClientsList } from './pages/admin/ClientsList';
-import { ClientDetail } from './pages/admin/ClientDetail';
-import { AdminTicketList } from './pages/admin/tickets/AdminTicketList';
-import { AdminTicketDetail } from './pages/admin/tickets/AdminTicketDetail';
-
-import { TicketList } from './pages/dashboard/tickets/TicketList';
-import { NewTicket } from './pages/dashboard/tickets/NewTicket';
-import { TicketDetail } from './pages/dashboard/tickets/TicketDetail';
-import { BookingCalendar } from './pages/dashboard/calendar/BookingCalendar';
-import { AdminCalendar } from './pages/admin/calendar/AdminCalendar';
 
 function App() {
   return (

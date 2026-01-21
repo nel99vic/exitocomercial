@@ -1,27 +1,39 @@
+
 import React from 'react';
-import { Navigate, useLocation, Outlet } from 'react-router-dom';
-import { useAuth } from '../../hooks/useAuth';
-import { Loader2 } from 'lucide-react';
+import { Navigate, Outlet } from 'react-router-dom';
+import { useAuth } from '../../context/AuthProvider';
 
 export const ProtectedRoute = ({ roles = [] }) => {
-    const { user, role, loading } = useAuth();
-    const location = useLocation();
+    const { user, loading } = useAuth();
 
+    // Show loading state
     if (loading) {
         return (
-            <div className="flex-center" style={{ height: '100vh' }}>
-                <Loader2 className="animate-spin text-primary" size={48} />
+            <div className="flex items-center justify-center min-h-screen">
+                <div className="text-center">
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
+                    <p className="text-gray-600">Cargando...</p>
+                </div>
             </div>
         );
     }
 
+    // Not authenticated
     if (!user) {
-        return <Navigate to="/auth" state={{ from: location }} replace />;
+        return <Navigate to="/auth" replace />;
     }
 
-    if (roles.length > 0 && !roles.includes(role)) {
-        // Redirect if role doesn't match
-        return <Navigate to="/" replace />;
+    // Check role if specified
+    if (roles.length > 0) {
+        const userRole = user.user_metadata?.role || 'customer';
+
+        if (!roles.includes(userRole)) {
+            // Redirect to appropriate dashboard based on role
+            if (userRole === 'admin') {
+                return <Navigate to="/admin" replace />;
+            }
+            return <Navigate to="/dashboard" replace />;
+        }
     }
 
     return <Outlet />;

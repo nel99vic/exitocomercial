@@ -86,10 +86,32 @@ export const PreQualForm = () => {
                             <button
                                 key={idx}
                                 onClick={() => handleSelect(opt)}
-                                className="w-full text-left p-4 rounded-lg border border-gray-700 hover:border-gold hover:bg-white/5 transition-all flex justify-between items-center group"
+                                style={{
+                                    width: '100%',
+                                    textAlign: 'left',
+                                    padding: '1rem 1.5rem',
+                                    marginBottom: '10px',
+                                    backgroundColor: 'var(--color-bg-secondary)', // Lighter card bg
+                                    border: '1px solid #444', // Visible border
+                                    borderRadius: '8px',
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                    alignItems: 'center',
+                                    cursor: 'pointer',
+                                    transition: 'all 0.2s ease',
+                                    boxShadow: '0 2px 4px rgba(0,0,0,0.2)'
+                                }}
+                                onMouseEnter={(e) => {
+                                    e.currentTarget.style.borderColor = 'var(--color-accent-gold)';
+                                    e.currentTarget.style.backgroundColor = '#333';
+                                }}
+                                onMouseLeave={(e) => {
+                                    e.currentTarget.style.borderColor = '#444';
+                                    e.currentTarget.style.backgroundColor = 'var(--color-bg-secondary)';
+                                }}
                             >
-                                <span className="font-semibold">{opt}</span>
-                                <ChevronRight className="opacity-0 group-hover:opacity-100 text-gold transition-opacity" size={20} />
+                                <span className="font-bold text-lg">{opt}</span>
+                                <ChevronRight className="text-gold" size={24} />
                             </button>
                         ))}
                     </div>

@@ -1,133 +1,83 @@
-import React, { useState } from 'react';
+
+import React from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
-import { useAuth } from '../hooks/useAuth';
+import { useAuth } from '../context/AuthProvider';
 import {
     LayoutDashboard,
-    FileText,
-    MessageSquare,
-    Settings,
-    LogOut,
-    Menu,
-    X,
+    Ticket,
+    Calendar,
     Users,
-    Briefcase,
-    Calendar
+    Settings,
+    LogOut
 } from 'lucide-react';
-import { Button } from '../components/ui/Button';
 
 export const DashboardLayout = () => {
-    const { role, signOut, user } = useAuth();
-    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+    const { user, signOut } = useAuth();
     const location = useLocation();
-
-    const isAdmin = role === 'admin';
+    const isAdmin = user?.user_metadata?.role === 'admin';
 
     const customerLinks = [
-        { path: '/dashboard', label: 'Inicio', icon: LayoutDashboard },
-        { path: '/dashboard/onboarding', label: 'Onboarding', icon: FileText },
-        { path: '/dashboard/tickets', label: 'Soporte', icon: MessageSquare },
-        { path: '/dashboard/calendar', label: 'Citas', icon: Calendar },
-        { path: '/dashboard/documents', label: 'Entregables', icon: Briefcase },
+        { path: '/dashboard', icon: <LayoutDashboard size={20} />, label: 'Dashboard' },
+        { path: '/dashboard/tickets', icon: <Ticket size={20} />, label: 'Tickets' },
+        { path: '/dashboard/calendar', icon: <Calendar size={20} />, label: 'Calendario' },
     ];
 
     const adminLinks = [
-        { path: '/admin', label: 'CRM', icon: LayoutDashboard },
-        { path: '/admin/clients', label: 'Clientes', icon: Users },
-        { path: '/admin/tickets', label: 'Tickets Globales', icon: MessageSquare },
-        { path: '/admin/calendar', label: 'Agenda', icon: Calendar },
-        { path: '/admin/settings', label: 'Configuración', icon: Settings },
+        { path: '/admin', icon: <LayoutDashboard size={20} />, label: 'Dashboard' },
+        { path: '/admin/clients', icon: <Users size={20} />, label: 'Clientes' },
+        { path: '/admin/tickets', icon: <Ticket size={20} />, label: 'Tickets' },
+        { path: '/admin/calendar', icon: <Calendar size={20} />, label: 'Calendario' },
     ];
 
     const links = isAdmin ? adminLinks : customerLinks;
 
-    const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
+    const isActive = (path) => {
+        return location.pathname === path || location.pathname.startsWith(path + '/');
+    };
 
     return (
-        <div className="min-h-screen bg-background flex">
-            {/* Mobile Sidebar Overlay */}
-            {isSidebarOpen && (
-                <div
-                    className="fixed inset-0 bg-black/50 z-40 md:hidden"
-                    onClick={() => setIsSidebarOpen(false)}
-                />
-            )}
-
+        <div className="min-h-screen bg-gray-100 flex">
             {/* Sidebar */}
-            <aside className={`
-                fixed md:static inset-y-0 left-0 z-50 w-64 bg-card border-r border-border transform transition-transform duration-200 ease-in-out
-                ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
-            `}>
-                <div className="p-6 h-full flex flex-col">
-                    <div className="flex items-center justify-between mb-8">
-                        <Link to="/" className="text-xl font-bold bg-gradient-to-r from-gold to-yellow-500 bg-clip-text text-transparent">
-                            Éxito Comercial
-                        </Link>
-                        <button className="md:hidden" onClick={toggleSidebar}>
-                            <X size={24} />
-                        </button>
-                    </div>
+            <aside className="w-64 bg-white shadow-lg">
+                <div className="p-6">
+                    <h2 className="text-2xl font-bold text-blue-600">
+                        {isAdmin ? 'Admin Panel' : 'Mi Dashboard'}
+                    </h2>
+                    <p className="text-sm text-gray-600 mt-1">
+                        {user?.email}
+                    </p>
+                </div>
 
-                    <div className="mb-6">
-                        <div className="text-xs uppercase text-muted-foreground mb-2 font-semibold">
-                            {isAdmin ? 'ADMINISTRADOR' : 'CLIENTE'}
-                        </div>
-                        <div className="flex items-center gap-3 p-3 bg-secondary/10 rounded-lg">
-                            <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold">
-                                {user?.email?.charAt(0).toUpperCase()}
-                            </div>
-                            <div className="overflow-hidden">
-                                <div className="text-sm font-medium truncate">{user?.email}</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <nav className="flex-1 space-y-2">
-                        {links.map((link) => {
-                            const Icon = link.icon;
-                            const isActive = location.pathname === link.path;
-                            return (
-                                <Link
-                                    key={link.path}
-                                    to={link.path}
-                                    className={`flex items-center gap-3 px-4 py-3 rounded-md transition-colors ${isActive
-                                        ? 'bg-primary text-primary-foreground'
-                                        : 'hover:bg-accent text-secondary'
-                                        }`}
-                                    onClick={() => setIsSidebarOpen(false)}
-                                >
-                                    <Icon size={20} />
-                                    <span>{link.label}</span>
-                                </Link>
-                            );
-                        })}
-                    </nav>
-
-                    <div className="pt-6 border-t border-border">
-                        <Button
-                            variant="ghost"
-                            className="w-full justify-start text-red-400 hover:text-red-300 hover:bg-red-400/10"
-                            onClick={signOut}
+                <nav className="mt-6">
+                    {links.map((link) => (
+                        <Link
+                            key={link.path}
+                            to={link.path}
+                            className={`flex items-center space-x-3 px-6 py-3 transition-colors ${isActive(link.path)
+                                    ? 'bg-blue-50 text-blue-600 border-r-4 border-blue-600'
+                                    : 'text-gray-700 hover:bg-gray-50'
+                                }`}
                         >
-                            <LogOut size={20} className="mr-3" />
-                            Cerrar Sesión
-                        </Button>
-                    </div>
+                            {link.icon}
+                            <span>{link.label}</span>
+                        </Link>
+                    ))}
+                </nav>
+
+                <div className="absolute bottom-0 w-64 p-6">
+                    <button
+                        onClick={signOut}
+                        className="flex items-center space-x-3 text-gray-700 hover:text-red-600 transition-colors w-full"
+                    >
+                        <LogOut size={20} />
+                        <span>Cerrar Sesión</span>
+                    </button>
                 </div>
             </aside>
 
             {/* Main Content */}
-            <main className="flex-1 flex flex-col min-h-0 overflow-hidden">
-                <header className="md:hidden h-16 bg-card border-b border-border flex items-center px-4 justify-between">
-                    <button onClick={toggleSidebar}>
-                        <Menu size={24} />
-                    </button>
-                    <span className="font-bold">Panel</span>
-                    <div className="w-6" /> {/* Spacer */}
-                </header>
-
-                <div className="flex-1 overflow-auto p-4 md:p-8">
-                    <Outlet />
-                </div>
+            <main className="flex-1 p-8">
+                <Outlet />
             </main>
         </div>
     );

@@ -1,71 +1,104 @@
-import React, { createContext, useState, useEffect } from 'react';
-import { supabase } from '../supa-client';
 
-export const AuthContext = createContext({});
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { supabase } from '../lib/supabase';
+
+const AuthContext = createContext({});
+
+export const useAuth = () => {
+    const context = useContext(AuthContext);
+    if (!context) {
+        throw new Error('useAuth must be used within AuthProvider');
+    }
+    return context;
+};
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
-    const [session, setSession] = useState(null);
-    const [role, setRole] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [session, setSession] = useState(null);
 
     useEffect(() => {
-        // Check active session
+        // Get initial session
         supabase.auth.getSession().then(({ data: { session } }) => {
             setSession(session);
             setUser(session?.user ?? null);
-            if (session?.user) {
-                fetchRole(session.user.id);
-            } else {
-                setLoading(false);
-            }
+            setLoading(false);
         });
 
-        // Listen for changes
-        const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+        // Listen for auth changes
+        const {
+            data: { subscription },
+        } = supabase.auth.onAuthStateChange((_event, session) => {
             setSession(session);
             setUser(session?.user ?? null);
-            if (session?.user) {
-                fetchRole(session.user.id);
-            } else {
-                setRole(null);
-                setLoading(false);
-            }
+            setLoading(false);
         });
 
         return () => subscription.unsubscribe();
     }, []);
 
-    const fetchRole = async (userId) => {
+    const signIn = async (email, password) => {
         try {
-            const { data, error } = await supabase
-                .from('profiles')
-                .select('role')
-                .eq('id', userId)
-                .single();
-
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email,
+                password,
+            });
             if (error) throw error;
-            setRole(data?.role || 'customer');
+            return { data, error: null };
         } catch (error) {
-            console.error('Error fetching role:', error);
-            // Default to customer on error or if profile missing
-            setRole('customer');
-        } finally {
-            setLoading(false);
+            return { data: null, error };
+        }
+    };
+
+    const signUp = async (email, password, metadata = {}) => {
+        try {
+            const { data, error } = await supabase.auth.signUp({
+                email,
+                password,
+                options: {
+                    data: metadata,
+                },
+            });
+            if (error) throw error;
+            return { data, error: null };
+        } catch (error) {
+            return { data: null, error };
+        }
+    };
+
+    const signOut = async () => {
+        try {
+            const { error } = await supabase.auth.signOut();
+            if (error) throw error;
+            return { error: null };
+        } catch (error) {
+            return { error };
+        }
+    };
+
+    const resetPassword = async (email) => {
+        try {
+            const { data, error } = await supabase.auth.resetPasswordForEmail(email);
+            if (error) throw error;
+            return { data, error: null };
+        } catch (error) {
+            return { data: null, error };
         }
     };
 
     const value = {
-        session,
         user,
-        role,
+        session,
         loading,
-        isAdmin: role === 'admin',
-        isCustomer: role === 'customer',
-        signIn: (data) => supabase.auth.signInWithPassword(data),
-        signUp: (data) => supabase.auth.signUp(data),
-        signOut: () => supabase.auth.signOut(),
+        signIn,
+        signUp,
+        signOut,
+        resetPassword,
     };
 
-    return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+    return (
+        <AuthContext.Provider value={value}>
+            {!loading && children}
+        </AuthContext.Provider>
+    );
 };

@@ -1,97 +1,80 @@
-@import './styles/variables.css';
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
 
-*,
-*::before,
-*::after {
+:root {
+  --primary: #2563eb;
+  --secondary: #7c3aed;
+  --accent: #06b6d4;
+  --background: #ffffff;
+  --foreground: #1f2937;
+}
+
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 body {
-  font-family: var(--font-sans);
-  background-color: var(--color-bg-primary);
-  color: var(--color-text-primary);
-  line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--foreground);
+  background-color: var(--background);
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
-  transition: opacity 0.2s;
-}
-
-ul {
-  list-style: none;
-}
-
-button {
-  font-family: inherit;
-  border: none;
-  background: none;
-  cursor: pointer;
-}
-
-input,
-textarea,
-select {
-  font-family: inherit;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  line-height: 1.2;
-  font-weight: 600;
-  color: var(--color-text-primary);
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
 }
 
 .container {
-  width: 100%;
-  max-width: var(--page-max-width);
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1rem;
 }
 
 .section-padding {
-  padding: 5rem 0;
+  padding: 4rem 0;
 }
 
-@media (max-width: 768px) {
-  .section-padding {
-    padding: 3rem 0;
+/* Loading Spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
-/* Utilities */
-.text-gold {
-  color: var(--color-accent-gold);
+.animate-spin {
+  animation: spin 1s linear infinite;
 }
 
-.text-center {
-  text-align: center;
+/* Smooth transitions */
+* {
+  transition: all 0.2s ease-in-out;
 }
 
-.flex-center {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+button, a {
+  transition: all 0.3s ease;
 }
 
-.hidden-desktop {
-  display: none;
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
 }
 
-@media (max-width: 768px) {
-  .hidden-mobile {
-    display: none;
-  }
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
 
-  .hidden-desktop {
-    display: block;
-  }
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
 }
